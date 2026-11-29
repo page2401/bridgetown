@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-search-index="/bridgetown/search_index.json">
+  <head>
+    <meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>01. 专属标注与元数据 · Bridgetown 基准实测站</title>
+  <meta name="description" content="实测 Bridgetown 2.2 的 config/initializers.rb Ruby DSL、Serbea {%@ Callout %} 组件指令、Kramdown {: .callout} 与 ==mark== 扩展及 GFM Alerts 退化表现。" />
+<link rel="stylesheet" href="/bridgetown/assets/vendor/katex.min.css" />
+<link rel="stylesheet" href="/bridgetown/assets/css/style.css" />
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('bridgetown-benchmark-theme');
+      var attr = document.documentElement.getAttribute('data-theme');
+      if (attr === 'dark' || saved === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    } catch (_) {}
+  })();
+</script>
+
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/bridgetown/">
+        <span>Bridgetown 基准实测站</span>
+        <span class="version-pill">v2.2.2 · Serbea 2.4.1</span>
+        <span class="ruby-pill">Ruby 3.3.6</span>
+      </a>
+      <div class="topbar-actions">
+        <div class="search-box" id="bt-search-box">
+          <input
+            type="search"
+            id="bt-search-input"
+            class="search-input"
+            placeholder="搜索全文 / 代码符号 (⌘K)"
+            aria-label="全文离线搜索"
+            autocomplete="off"
+          />
+          <div class="search-dropdown" id="bt-search-dropdown" hidden></div>
+        </div>
+        <a href="https://page.2401.xyz/" target="_top">对比总站</a>
+        <a href="https://github.com/page2401/bridgetown" target="_blank" rel="noopener">GitHub</a>
+        <button class="theme-btn" id="bt-theme-toggle" type="button">切换深浅色</button>
+      </div>
+    </header>
+
+    <div class="shell">
+      <aside class="sidebar" aria-label="基准测试章节导航">
+        <div class="nav-group-label">基准章节 (src/_data/nav.yml)</div>
+        <ul class="nav-list">
+            <li>
+              <a class="nav-link" href="/bridgetown/">
+                00. 概览与版本档案
+              </a>
+            </li>
+            <li>
+              <a class="nav-link active" href="/bridgetown/01-annotations/">
+                01. 专属标注与元数据
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="/bridgetown/02-diagrams/">
+                02. 流程图与时序图
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="/bridgetown/03-math/">
+                03. 数学公式排版
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="/bridgetown/04-directory/">
+                04. 目录结构与路由取舍
+              </a>
+                <div class="nav-subgroup">
+                    <div class="nav-subgroup-label">嵌套子目录 (nested)</div>
+                  <ul class="nav-sublist">
+                      <li>
+                        <a class="nav-link" href="/bridgetown/04-directory/nested/01-order-and-url/">
+                          嵌套子页 A：排序前缀与 URL 纯净度权衡
+                        </a>
+                      </li>
+                      <li>
+                        <a class="nav-link" href="/bridgetown/04-directory/nested/02-sidebar-sync/">
+                          嵌套子页 B：多级子目录与侧边栏同步机制
+                        </a>
+                      </li>
+                  </ul>
+                </div>
+            </li>
+            <li>
+              <a class="nav-link" href="/bridgetown/05-code-blocks/">
+                05. 高阶代码块与语法高亮
+              </a>
+            </li>
+        </ul>
+      </aside>
+
+      <main class="main-content" id="bt-prose">
+        <div class="meta-banner">
+          <span>Layout: <strong>src/_layouts/default.serb</strong></span>
+          <span>·</span>
+          <span>Template: <strong>serbea</strong></span>
+          <span>·</span>
+          <span>Parser: <strong>Kramdown 2.6.1 + Rouge 4.7.0</strong></span>
+        </div>
+        <h1 id="01-专属标注与元数据bridgetowncomponent--serbea--kramdown">01. 专属标注与元数据（<code class="highlighter-rouge">Bridgetown::Component</code> + Serbea + Kramdown）</h1>
+
+<p>不同静态网站生成器对“提示框 / 标注（Callouts / Admonitions）”和页面元数据的语法约定存在显著分歧。本文件由标准 GFM 母版派生适配至 <strong>Bridgetown (<code class="highlighter-rouge">bridgetown@2.2.2</code> + <code class="highlighter-rouge">serbea@2.4.1</code> + <code class="highlighter-rouge">kramdown@2.6.1</code>)</strong>。</p>
+
+<h2 id="1-frontmatter-元数据与-configinitializersrb-作用域机制">1. Frontmatter 元数据与 <code class="highlighter-rouge">config/initializers.rb</code> 作用域机制</h2>
+
+<p>相比 Jekyll 依赖静态 YAML <code class="highlighter-rouge">_config.yml</code>，Bridgetown v2.2 将站点配置升级为纯正的 <strong><code class="highlighter-rouge">config/initializers.rb</code> Ruby DSL</strong>，同时完整保留极简 YAML 头信息，并支持按需在单页声明 <code class="highlighter-rouge">template_engine</code> 覆盖引擎：</p>
+
+<ul>
+  <li><strong>当前页标题字段</strong>：<code class="highlighter-rouge">title: "01. 专属标注与元数据"</code></li>
+  <li><strong>页面摘要字段</strong>：<code class="highlighter-rouge">description: "..."</code></li>
+  <li><strong>派生观察点</strong>：通过在 <code class="highlighter-rouge">config/initializers.rb</code> 中声明 <code class="highlighter-rouge">config.defaults</code> 全局注入 <code class="highlighter-rouge">layout: "default"</code>，普通文档无需重复声明布局；更实用的是，Bridgetown 支持在单篇文档头信息设置 <code class="highlighter-rouge">template_engine: none</code> 彻底跳过模板预处理器（用于保护重度 LaTeX 公式页），甚至支持 <code class="highlighter-rouge">ruby_in_front_matter</code> 在头信息中直接执行动态计算。</li>
+</ul>
+
+<h2 id="2-标准提示语义块kramdown-ial-vs-bridgetowncomponent--serbea">2. 标准提示语义块（Kramdown IAL vs <code class="highlighter-rouge">Bridgetown::Component</code> + Serbea）</h2>
+
+<p>Bridgetown 兼具<strong>轻量属性修饰</strong>与<strong>强类型 Ruby 视图组件</strong>两套原生武器库，并且内置猴子补丁为 Kramdown GFM 额外增加了 <mark>双等号行内荧光笔标记（<code class="highlighter-rouge">mark_highlighting: true</code>）</mark> 语法：</p>
+
+<blockquote class="callout callout-info">
+  <p><strong>默认信息提示块（Kramdown IAL 属性列表）</strong>：沿袭 Kramdown 招牌 <code class="highlighter-rouge">{: .callout .callout-info}</code> 行内属性列表，无需包裹任何 HTML 标签即可为生成的 <code class="highlighter-rouge">&lt;blockquote&gt;</code> 挂载语义类名；每个子模块均独立维护 <code class="highlighter-rouge">main</code>（源码）与 <code class="highlighter-rouge">page</code>（构建产物）双分支。</p>
+</blockquote>
+
+<blockquote class="callout callout-tip">
+  <p><strong>性能优化建议（Kramdown <code class="highlighter-rouge">{: .callout-tip}</code> + 原生 <code class="highlighter-rouge">&lt;mark&gt;</code> 扩展）</strong>：Kramdown IAL 100% 在 Ruby 构建期完成属性注入，且 Bridgetown 默认扩展了 <mark>零插件 <code class="highlighter-rouge">&lt;mark&gt;</code> 高亮语法</mark>（注意：该补丁同时匹配双冒号定界符，正文中书写框架语法示例时务必包裹在反引号代码片段内以防误触发）。</p>
+</blockquote>
+
+<aside class="callout callout-warning" role="note">
+    <div class="callout-title">Zeitwerk 自动加载 Bridgetown::Component（render Callout.new do ... end）</div>
+  <div class="callout-body">
+    <p>对比 Jekyll 只能在 Liquid <code class="highlighter-rouge">include</code> 属性字符串中艰难拼接并转义双引号，Bridgetown 通过 <strong>Zeitwerk (<code class="highlighter-rouge">2.8.3</code>)</strong> 自动加载 <code class="highlighter-rouge">src/_components/callout.rb</code> 组件类，直接用原生 Ruby <code class="highlighter-rouge">do ... end</code> 块捕获多行 Markdown 内容并在 <code class="highlighter-rouge">callout.serb</code> 内经 <code class="highlighter-rouge">{{ content | markdownify }}</code> 管道渲染！</p>
+  </div>
+</aside>
+
+<aside class="callout callout-danger" role="note">
+    <div class="callout-title">Serbea @Callout 组件指令语法糖与分支覆盖警告</div>
+  <div class="callout-body">
+    <p>Serbea (<code class="highlighter-rouge">2.4.1</code>) 独创了 <code class="highlighter-rouge">@</code> 组件调用指令——编写 <code class="highlighter-rouge">{%@ Callout type: "danger", title: "..." do %}</code> 即可在编译期自动展开为 <code class="highlighter-rouge">render Callout.new(...)</code>（注意属性值内部不可直接包含 <code class="highlighter-rouge">%}</code> 闭合符）；自动化流水线向 <code class="highlighter-rouge">page</code> 分支推送 <code class="highlighter-rouge">output/</code> 构建产物时会启用 <code class="highlighter-rouge">force_orphan: true</code>，切勿在 <code class="highlighter-rouge">page</code> 分支直接手工修改代码！</p>
+  </div>
+</aside>
+
+<h2 id="3-可折叠详情容器kramdown-markdown1--serbea-raw-保护块">3. 可折叠详情容器（Kramdown <code class="highlighter-rouge">markdown="1"</code> + Serbea <code class="highlighter-rouge">raw</code> 保护块）</h2>
+
+<p>与 Jekyll 相同，Kramdown 默认跳过块级 HTML 内部语法，在原生 <code class="highlighter-rouge">&lt;details&gt;</code> 上补充 <code class="highlighter-rouge">markdown="1"</code> 即可激活内部 Rouge 代码块与公式解析；当代码块内需要原样展示 Serbea 模板定界符时，使用 <code class="highlighter-rouge">raw</code> / <code class="highlighter-rouge">endraw</code> 保护块包裹即可安全豁免求值：</p>
+
+<details>
+  <summary>点击展开查看 Bridgetown Serbea 组件与 Kramdown IAL 折叠容器源码结构</summary>
+
+  <div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gt">&gt; Kramdown 行内属性列表（IAL）与 ==Bridgetown 原生荧光标记==。</span>
+{: .callout .callout-tip}
+
+{%@ Callout type: "warning", title: "Serbea 组件标题" do %}
+多行 <span class="gs">**Markdown**</span> 正文直接写入 Ruby 块内，无需转义引号！
+{% end %}
+</code></pre></div>  </div>
+
+  <p>除了 Rouge 语法高亮代码块，声明 <code class="highlighter-rouge">markdown="1"</code> 后的折叠容器内同样支持列表、表格与数学公式 $f(x) = x^2 + 1$。</p>
+
+</details>
+
+<h2 id="4-github-风格引用警报gfm-alerts跨框架直通测试">4. GitHub 风格引用警报（GFM Alerts）跨框架直通测试</h2>
+
+<p>以下三段<strong>保持母版原文一字不改</strong>！实测可见：由于 Bridgetown 2.2 底层同样依赖停更于 2019 年的 <code class="highlighter-rouge">kramdown-parser-gfm@1.1.0</code>（早于 GitHub 2023 年推出的 Alerts 规范），未加装自定义 AST 转换器时会与 Jekyll 一致<strong>退化为普通 <code class="highlighter-rouge">&lt;blockquote&gt;</code> 引用块并原样露出 <code class="highlighter-rouge">[!NOTE]</code> / <code class="highlighter-rouge">[!CAUTION]</code> 字符串</strong>：</p>
+
+<blockquote>
+  <p>[!NOTE]
+这是一段标准的 GitHub Flavored Markdown <code class="highlighter-rouge">[!NOTE]</code> 警报文本，用于检验各生成器对母版语法的零改造直通能力。</p>
+</blockquote>
+
+<blockquote>
+  <p>[!IMPORTANT]
+跨平台迁移 Markdown 文档时，是否原生兼容 <code class="highlighter-rouge">&gt; [!IMPORTANT]</code> 与 <code class="highlighter-rouge">&gt; [!WARNING]</code> 直接决定了母版文档的派生改造成本。</p>
+</blockquote>
+
+<blockquote>
+  <p>[!CAUTION]
+若目标生成器未内置 GFM Alert 解析器（如 VuePress v1、Starlight / SveltePress / Vocs 默认配置、MkDocs Material 未开扩展、Docsify v4 旧插件），上方标记会退化为普通引用块并原样露出 <code class="highlighter-rouge">[!CAUTION]</code> 字符串。</p>
+</blockquote>
+
+      </main>
+
+      <aside class="toc-aside" id="bt-toc-aside">
+        <div class="toc-title">本页目录</div>
+        <ul class="toc-list" id="bt-toc-list"></ul>
+      </aside>
+    </div>
+
+    <script src="/bridgetown/assets/vendor/katex.min.js"></script>
+    <script src="/bridgetown/assets/vendor/auto-render.min.js"></script>
+    <script src="/bridgetown/assets/vendor/mermaid.min.js"></script>
+    <script src="/bridgetown/assets/js/site.js"></script>
+  </body>
+</html>

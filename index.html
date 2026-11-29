@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-search-index="/bridgetown/search_index.json">
+  <head>
+    <meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bridgetown 基准实测站</title>
+  <meta name="description" content="Jekyll 现代 Ruby 3.3+ 演进分支 Bridgetown (v2.2.2 · Serbea 2.4 + SiteBuilder + Component + Kramdown) 基准实测子站。" />
+<link rel="stylesheet" href="/bridgetown/assets/vendor/katex.min.css" />
+<link rel="stylesheet" href="/bridgetown/assets/css/style.css" />
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('bridgetown-benchmark-theme');
+      var attr = document.documentElement.getAttribute('data-theme');
+      if (attr === 'dark' || saved === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    } catch (_) {}
+  })();
+</script>
+
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/bridgetown/">
+        <span>Bridgetown 基准实测站</span>
+        <span class="version-pill">v2.2.2 · Serbea 2.4.1</span>
+        <span class="ruby-pill">Ruby 3.3.6</span>
+      </a>
+      <div class="topbar-actions">
+        <div class="search-box" id="bt-search-box">
+          <input
+            type="search"
+            id="bt-search-input"
+            class="search-input"
+            placeholder="搜索全文 / 代码符号 (⌘K)"
+            aria-label="全文离线搜索"
+            autocomplete="off"
+          />
+          <div class="search-dropdown" id="bt-search-dropdown" hidden></div>
+        </div>
+        <a href="https://page.2401.xyz/" target="_top">对比总站</a>
+        <a href="https://github.com/page2401/bridgetown" target="_blank" rel="noopener">GitHub</a>
+        <button class="theme-btn" id="bt-theme-toggle" type="button">切换深浅色</button>
+      </div>
+    </header>
+
+    <div class="shell">
+      <aside class="sidebar" aria-label="基准测试章节导航">
+        <div class="nav-group-label">基准章节 (src/_data/nav.yml)</div>
+        <ul class="nav-list">
+            <li>
+              <a class="nav-link active" href="/bridgetown/">
+                00. 概览与版本档案
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="/bridgetown/01-annotations/">
+                01. 专属标注与元数据
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="/bridgetown/02-diagrams/">
+                02. 流程图与时序图
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="/bridgetown/03-math/">
+                03. 数学公式排版
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="/bridgetown/04-directory/">
+                04. 目录结构与路由取舍
+              </a>
+                <div class="nav-subgroup">
+                    <div class="nav-subgroup-label">嵌套子目录 (nested)</div>
+                  <ul class="nav-sublist">
+                      <li>
+                        <a class="nav-link" href="/bridgetown/04-directory/nested/01-order-and-url/">
+                          嵌套子页 A：排序前缀与 URL 纯净度权衡
+                        </a>
+                      </li>
+                      <li>
+                        <a class="nav-link" href="/bridgetown/04-directory/nested/02-sidebar-sync/">
+                          嵌套子页 B：多级子目录与侧边栏同步机制
+                        </a>
+                      </li>
+                  </ul>
+                </div>
+            </li>
+            <li>
+              <a class="nav-link" href="/bridgetown/05-code-blocks/">
+                05. 高阶代码块与语法高亮
+              </a>
+            </li>
+        </ul>
+      </aside>
+
+      <main class="main-content" id="bt-prose">
+        <div class="meta-banner">
+          <span>Layout: <strong>src/_layouts/default.serb</strong></span>
+          <span>·</span>
+          <span>Template: <strong>serbea</strong></span>
+          <span>·</span>
+          <span>Parser: <strong>Kramdown 2.6.1 + Rouge 4.7.0</strong></span>
+        </div>
+        <h1 id="bridgetown-222--modern-ruby-33--serbea-基准实测子站">Bridgetown (<code class="highlighter-rouge">2.2.2</code> · Modern Ruby 3.3 + Serbea) 基准实测子站</h1>
+
+<p>本子模块由主仓 <code class="highlighter-rouge">page2401.github.io/docs/</code> 标准 GFM 母版<strong>最小化派生适配</strong>而来，实测 2020 年自 Jekyll 4 分叉重塑的现代 Ruby Web 与静态站点框架 <strong>Bridgetown (<code class="highlighter-rouge">bridgetown@2.2.2</code> “Verdant River City”)</strong> 在 <strong>Ruby <code class="highlighter-rouge">3.3.6</code> 强制现代运行时</strong>、<strong>Serbea (<code class="highlighter-rouge">2.4.1</code>) 管道组件模板</strong>、<strong><code class="highlighter-rouge">config/initializers.rb</code> 纯 Ruby 配置 DSL</strong>、<strong>Zeitwerk (<code class="highlighter-rouge">2.8.3</code>) 自动加载 <code class="highlighter-rouge">Bridgetown::Component</code></strong> 以及 <strong><code class="highlighter-rouge">SiteBuilder</code> 构建期插件体系</strong>下的真实工程表现，并与同源鼻祖 <strong>Jekyll (<code class="highlighter-rouge">4.4.1</code>)</strong> 形成深度对照。</p>
+
+<div class="hero-grid">
+  <div class="hero-card">
+    <h3><a href="/bridgetown/01-annotations/">01. 专属标注与元数据 →</a></h3>
+    <p>对比 Kramdown <code>{: .callout}</code>、Bridgetown 扩展 <code>==荧光标记==</code> 与 Zeitwerk 自动加载的 <code>Bridgetown::Component</code> + Serbea <code>{%@ Callout %}</code> 指令。</p>
+  </div>
+  <div class="hero-card">
+    <h3><a href="/bridgetown/02-diagrams/">02. 流程图与时序图 →</a></h3>
+    <p>通过单页 <code>template_engine: none</code> 零开销直通母版三段 Mermaid 围栏块，挂载本地 <code>mermaid@12.3.0</code> 随深浅色重绘。</p>
+  </div>
+  <div class="hero-card">
+    <h3><a href="/bridgetown/03-math/">03. 数学公式排版 →</a></h3>
+    <p>实测开启 <code>template_engine: none</code> 阻断 Serbea 抢占嵌套双花括号 <code>{{</code>，配合 Kramdown <code>math_engine</code> 与本地 <code>katex@0.19.1</code>。</p>
+  </div>
+  <div class="hero-card">
+    <h3><a href="/bridgetown/04-directory/">04. 目录结构与路由取舍 →</a></h3>
+    <p>以 <code>src/</code> → <code>output/</code> 物理目录隔离彻底告别 Jekyll 根级混居与 <code>exclude:</code> 黑名单，搭配 <code>url_for()</code> 编译期死链校验。</p>
+  </div>
+  <div class="hero-card">
+    <h3><a href="/bridgetown/05-code-blocks/">05. 高阶代码块与语法高亮 →</a></h3>
+    <p>揭秘 Bridgetown 分叉遗留的 Liquid <code>highlight</code> 局限，并以 25 行 <code>SiteBuilder</code> Ruby Helper 实现原生 <code>Range</code>（<code>[3, 7..9]</code>）行高亮。</p>
+  </div>
+</div>
+
+<h2 id="bridgetown-v22-vs-jekyll-v44-核心架构演进实测对照">Bridgetown v2.2 vs Jekyll v4.4 核心架构演进实测对照</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">工程维度</th>
+      <th style="text-align: left">Jekyll (<code class="highlighter-rouge">4.4.1</code>) 经典范式</th>
+      <th style="text-align: left">Bridgetown (<code class="highlighter-rouge">2.2.2</code>) 现代重塑</th>
+      <th style="text-align: left">实测工程收益与边界</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><strong>Ruby 运行时下限</strong></td>
+      <td style="text-align: left">兼容旧版 Ruby <code class="highlighter-rouge">3.2</code>（需手动补齐 <code class="highlighter-rouge">csv</code>/<code class="highlighter-rouge">logger</code>/<code class="highlighter-rouge">base64</code>/<code class="highlighter-rouge">webrick</code>）</td>
+      <td style="text-align: left"><strong>强制要求 <code class="highlighter-rouge">Ruby &gt;= 3.3.0</code></strong>（<code class="highlighter-rouge">gemspec</code> 内置声明 <code class="highlighter-rouge">csv</code>/<code class="highlighter-rouge">base64</code>/<code class="highlighter-rouge">bigdecimal</code>）</td>
+      <td style="text-align: left">拥抱 YJIT / Prism 现代 Ruby 3.3+ 生态，免手写标准库补丁 Gem</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>目录物理隔离</strong></td>
+      <td style="text-align: left">仓库根目录平铺扫描 → <code class="highlighter-rouge">_site/</code>，须手写 <code class="highlighter-rouge">exclude:</code> 屏蔽 <code class="highlighter-rouge">README.md</code>/<code class="highlighter-rouge">Gemfile</code></td>
+      <td style="text-align: left"><strong><code class="highlighter-rouge">src/</code> 源码根 → <code class="highlighter-rouge">output/</code> 产物根</strong></td>
+      <td style="text-align: left">根级 <code class="highlighter-rouge">README.md</code>、<code class="highlighter-rouge">Gemfile</code>、<code class="highlighter-rouge">Rakefile</code>、<code class="highlighter-rouge">config/</code> 天然隔离，零 <code class="highlighter-rouge">exclude</code> 样板</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>配置与插件体系</strong></td>
+      <td style="text-align: left">静态 <code class="highlighter-rouge">_config.yml</code> + 零散 <code class="highlighter-rouge">Liquid::Tag</code></td>
+      <td style="text-align: left"><strong><code class="highlighter-rouge">config/initializers.rb</code> Ruby DSL + <code class="highlighter-rouge">SiteBuilder</code> (<code class="highlighter-rouge">plugins/builders/</code>)</strong></td>
+      <td style="text-align: left">编译期 30 行 Ruby 即可直出 <code class="highlighter-rouge">output/search_index.json</code> 全文离线索引</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>模板与组件模型</strong></td>
+      <td style="text-align: left">锁死 <code class="highlighter-rouge">liquid@4.0.4</code> 无逻辑模板 + <code class="highlighter-rouge">_includes/*.html</code> 字符串传参</td>
+      <td style="text-align: left"><strong>Serbea <code class="highlighter-rouge">2.4.1</code>（Ruby ERB + <code class="highlighter-rouge">\|</code> 管道 + <code class="highlighter-rouge">{%@ Comp %}</code>）+ <code class="highlighter-rouge">Bridgetown::Component</code></strong></td>
+      <td style="text-align: left">Zeitwerk 自动加载 <code class="highlighter-rouge">src/_components/callout.rb</code>，原生支持 <code class="highlighter-rouge">do ... end</code> 多行块捕获</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>子路径 <code class="highlighter-rouge">base_path</code></strong></td>
+      <td style="text-align: left"><code class="highlighter-rouge">baseurl: "/jekyll"</code>（<code class="highlighter-rouge">page.url</code> 不含前缀，需手动拼 <code class="highlighter-rouge">relative_url</code>）</td>
+      <td style="text-align: left"><strong><code class="highlighter-rouge">base_path "/bridgetown"</code></strong>（<code class="highlighter-rouge">resource.relative_url</code> 自动内聚前缀且 <code class="highlighter-rouge">output/</code> 保持扁平）</td>
+      <td style="text-align: left">静态文件落盘自动剥离 <code class="highlighter-rouge">base_path</code> 前缀，直接推至 GitHub Pages 孤儿分支零嵌套冲突</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong>CSS 与服务端栈</strong></td>
+      <td style="text-align: left">内置 <code class="highlighter-rouge">jekyll-sass-converter</code>（需顶部双空行 <code class="highlighter-rouge">---</code> 触发编译）+ WEBrick</td>
+      <td style="text-align: left">移除内置 Sass 耦合（推荐原生现代 CSS 或 esbuild）+ <strong>Roda <code class="highlighter-rouge">3.110</code> / Rack <code class="highlighter-rouge">3.2</code></strong></td>
+      <td style="text-align: left">纯标准 CSS 零预处理器包袱；需要动态路由时可一键 <code class="highlighter-rouge">init :ssr</code> 切换 Roda 全栈模式</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="精确锁定版本档案gemfile--本地静态资源">精确锁定版本档案（<code class="highlighter-rouge">Gemfile</code> + 本地静态资源）</h2>
+
+<p>实测发现：与 <code class="highlighter-rouge">jekyll@4.4.1</code> 被锁死在 <code class="highlighter-rouge">liquid ~&gt; 4.0</code> 不同，<strong><code class="highlighter-rouge">bridgetown-core@2.2.2</code> 已平滑升级至 <code class="highlighter-rouge">liquid@5.4.0</code> 并默认主推自家基于 Erubi 构建的 <code class="highlighter-rouge">serbea@2.4.1</code> 模板引擎</strong>；但在语法高亮侧，Bridgetown 与 Jekyll 一样仍声明 <code class="highlighter-rouge">rouge (&gt;= 3.0, &lt; 5.0)</code>，锁定在 <code class="highlighter-rouge">rouge@4.7.0</code>。全站公式字体、图表脚本与全文检索索引均同源离线托管，零外部 CDN 请求：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">依赖包 / 资源名称</th>
+      <th style="text-align: left">精确锁定版本</th>
+      <th style="text-align: left">在本子站中的职责与实测边界</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><code class="highlighter-rouge">bridgetown</code> / <code class="highlighter-rouge">bridgetown-core</code> / <code class="highlighter-rouge">bridgetown-builder</code></td>
+      <td style="text-align: left"><code class="highlighter-rouge">2.2.2</code></td>
+      <td style="text-align: left">现代 Ruby 3.3+ 静态与全栈生成器核心、Resource 内容引擎与 <code class="highlighter-rouge">SiteBuilder</code> 插件框架</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="highlighter-rouge">serbea</code> / <code class="highlighter-rouge">streamlined</code></td>
+      <td style="text-align: left"><code class="highlighter-rouge">2.4.1</code> / <code class="highlighter-rouge">0.6.2</code></td>
+      <td style="text-align: left">融合 ERB Ruby 执行力与 Liquid <code class="highlighter-rouge">{{ val \| filter }}</code> 管道语法的新一代模板引擎及组件层</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="highlighter-rouge">zeitwerk</code> / <code class="highlighter-rouge">signalize</code></td>
+      <td style="text-align: left"><code class="highlighter-rouge">2.8.3</code> / <code class="highlighter-rouge">1.3.1</code></td>
+      <td style="text-align: left">自动加载 <code class="highlighter-rouge">src/_components/*.rb</code> Ruby 组件类，并为局部模板缓存提供响应式信号追踪</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="highlighter-rouge">kramdown</code> / <code class="highlighter-rouge">kramdown-parser-gfm</code></td>
+      <td style="text-align: left"><code class="highlighter-rouge">2.6.1</code> / <code class="highlighter-rouge">1.1.0</code></td>
+      <td style="text-align: left">Markdown 解析内核（Bridgetown 额外注入 <code class="highlighter-rouge">mark_highlighting</code> 补丁原生支持 <code class="highlighter-rouge">==荧光标记==</code>）</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="highlighter-rouge">rouge</code></td>
+      <td style="text-align: left"><code class="highlighter-rouge">4.7.0</code></td>
+      <td style="text-align: left">纯 Ruby 构建期代码语法高亮器（受 <code class="highlighter-rouge">&lt; 5.0</code> 约束锁定于 <code class="highlighter-rouge">4.7.0</code>，经 <code class="highlighter-rouge">SiteBuilder</code> 扩展支持 <code class="highlighter-rouge">Range</code> 行高亮）</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="highlighter-rouge">liquid</code> / <code class="highlighter-rouge">roda</code></td>
+      <td style="text-align: left"><code class="highlighter-rouge">5.4.0</code> / <code class="highlighter-rouge">3.110.0</code></td>
+      <td style="text-align: left">升级版 Liquid 5 兼容层（供旧标签过渡）与基于 Rack 3.2 的轻量级 Roda Web 路由内核</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="highlighter-rouge">katex</code> / <code class="highlighter-rouge">mermaid</code> (<code class="highlighter-rouge">src/assets/vendor/</code>)</td>
+      <td style="text-align: left"><code class="highlighter-rouge">0.19.1</code> / <code class="highlighter-rouge">12.3.0</code></td>
+      <td style="text-align: left">同源离线托管 <code class="highlighter-rouge">katex.min.js</code>、<code class="highlighter-rouge">auto-render.min.js</code>、<code class="highlighter-rouge">woff2</code> 字体与 <code class="highlighter-rouge">mermaid.min.js</code></td>
+    </tr>
+  </tbody>
+</table>
+
+      </main>
+
+      <aside class="toc-aside" id="bt-toc-aside">
+        <div class="toc-title">本页目录</div>
+        <ul class="toc-list" id="bt-toc-list"></ul>
+      </aside>
+    </div>
+
+    <script src="/bridgetown/assets/vendor/katex.min.js"></script>
+    <script src="/bridgetown/assets/vendor/auto-render.min.js"></script>
+    <script src="/bridgetown/assets/vendor/mermaid.min.js"></script>
+    <script src="/bridgetown/assets/js/site.js"></script>
+  </body>
+</html>

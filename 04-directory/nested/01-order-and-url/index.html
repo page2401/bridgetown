@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-search-index="/bridgetown/search_index.json">
+  <head>
+    <meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>嵌套子页 A：排序前缀与 URL 纯净度权衡 · Bridgetown 基准实测站</title>
+<link rel="stylesheet" href="/bridgetown/assets/vendor/katex.min.css" />
+<link rel="stylesheet" href="/bridgetown/assets/css/style.css" />
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('bridgetown-benchmark-theme');
+      var attr = document.documentElement.getAttribute('data-theme');
+      if (attr === 'dark' || saved === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    } catch (_) {}
+  })();
+</script>
+
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/bridgetown/">
+        <span>Bridgetown 基准实测站</span>
+        <span class="version-pill">v2.2.2 · Serbea 2.4.1</span>
+        <span class="ruby-pill">Ruby 3.3.6</span>
+      </a>
+      <div class="topbar-actions">
+        <div class="search-box" id="bt-search-box">
+          <input
+            type="search"
+            id="bt-search-input"
+            class="search-input"
+            placeholder="搜索全文 / 代码符号 (⌘K)"
+            aria-label="全文离线搜索"
+            autocomplete="off"
+          />
+          <div class="search-dropdown" id="bt-search-dropdown" hidden></div>
+        </div>
+        <a href="https://page.2401.xyz/" target="_top">对比总站</a>
+        <a href="https://github.com/page2401/bridgetown" target="_blank" rel="noopener">GitHub</a>
+        <button class="theme-btn" id="bt-theme-toggle" type="button">切换深浅色</button>
+      </div>
+    </header>
+
+    <div class="shell">
+      <aside class="sidebar" aria-label="基准测试章节导航">
+        <div class="nav-group-label">基准章节 (src/_data/nav.yml)</div>
+        <ul class="nav-list">
+            <li>
+              <a class="nav-link" href="/bridgetown/">
+                00. 概览与版本档案
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="/bridgetown/01-annotations/">
+                01. 专属标注与元数据
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="/bridgetown/02-diagrams/">
+                02. 流程图与时序图
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="/bridgetown/03-math/">
+                03. 数学公式排版
+              </a>
+            </li>
+            <li>
+              <a class="nav-link" href="/bridgetown/04-directory/">
+                04. 目录结构与路由取舍
+              </a>
+                <div class="nav-subgroup">
+                    <div class="nav-subgroup-label">嵌套子目录 (nested)</div>
+                  <ul class="nav-sublist">
+                      <li>
+                        <a class="nav-link active" href="/bridgetown/04-directory/nested/01-order-and-url/">
+                          嵌套子页 A：排序前缀与 URL 纯净度权衡
+                        </a>
+                      </li>
+                      <li>
+                        <a class="nav-link" href="/bridgetown/04-directory/nested/02-sidebar-sync/">
+                          嵌套子页 B：多级子目录与侧边栏同步机制
+                        </a>
+                      </li>
+                  </ul>
+                </div>
+            </li>
+            <li>
+              <a class="nav-link" href="/bridgetown/05-code-blocks/">
+                05. 高阶代码块与语法高亮
+              </a>
+            </li>
+        </ul>
+      </aside>
+
+      <main class="main-content" id="bt-prose">
+        <div class="meta-banner">
+          <span>Layout: <strong>src/_layouts/default.serb</strong></span>
+          <span>·</span>
+          <span>Template: <strong>serbea</strong></span>
+          <span>·</span>
+          <span>Parser: <strong>Kramdown 2.6.1 + Rouge 4.7.0</strong></span>
+        </div>
+        <h1 id="嵌套子页-a排序前缀与-url-纯净度权衡">嵌套子页 A：排序前缀与 URL 纯净度权衡</h1>
+
+<p>在母版目录 <code class="highlighter-rouge">docs/04-directory/nested/</code> 中，文件名使用 <code class="highlighter-rouge">01-order-and-url.md</code> 以保证在 Git 与代码编辑器中按阅读先后顺序排列。派生至 Bridgetown 2.2（<code class="highlighter-rouge">permalink "pretty"</code>）后，物理路径 <code class="highlighter-rouge">src/04-directory/nested/01-order-and-url.md</code> 确定性映射为干净目录路由 <code class="highlighter-rouge">/bridgetown/04-directory/nested/01-order-and-url/</code>，并通过 Serbea <code class="highlighter-rouge">url_for()</code> 助手在编译期强校验内部链接。</p>
+
+<ul>
+  <li><a href="/bridgetown/04-directory/">返回《04. 目录结构与路由取舍》</a></li>
+  <li><a href="/bridgetown/04-directory/nested/02-sidebar-sync/">下一篇：《嵌套子页 B：多级子目录与侧边栏同步机制》</a></li>
+</ul>
+
+      </main>
+
+      <aside class="toc-aside" id="bt-toc-aside">
+        <div class="toc-title">本页目录</div>
+        <ul class="toc-list" id="bt-toc-list"></ul>
+      </aside>
+    </div>
+
+    <script src="/bridgetown/assets/vendor/katex.min.js"></script>
+    <script src="/bridgetown/assets/vendor/auto-render.min.js"></script>
+    <script src="/bridgetown/assets/vendor/mermaid.min.js"></script>
+    <script src="/bridgetown/assets/js/site.js"></script>
+  </body>
+</html>
