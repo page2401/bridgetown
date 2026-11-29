@@ -1,0 +1,7 @@
+title: "Bridgetown 基准实测站"
+description: "Jekyll 现代 Ruby 3.3+ 演进分支 Bridgetown (v2.2.2 · Serbea + SiteBuilder + Component + Kramdown) 基准实测子站"
+version: "2.2.2"
+serbea_version: "2.4.1"
+ruby_version: "3.3.6"
+portal: "https://page.2401.xyz/"
+repo: "https://github.com/page2401/bridgetown"

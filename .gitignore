@@ -1,0 +1,6 @@
+/output/
+/.bridgetown-cache/
+/.bridgetown-ssr/
+/vendor/
+/.bundle/
+.DS_Store

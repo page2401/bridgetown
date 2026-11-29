@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-search-index="{{ '/search_index.json' | relative_url }}">
+  <head>
+    {%@ "head", metadata: site.metadata, title: data.title, description: data.description, resource: resource %}
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="{{ '/' | relative_url }}">
+        <span>{{ site.metadata.title }}</span>
+        <span class="version-pill">v{{ site.metadata.version }} · Serbea {{ site.metadata.serbea_version }}</span>
+        <span class="ruby-pill">Ruby {{ site.metadata.ruby_version }}</span>
+      </a>
+      <div class="topbar-actions">
+        <div class="search-box" id="bt-search-box">
+          <input
+            type="search"
+            id="bt-search-input"
+            class="search-input"
+            placeholder="搜索全文 / 代码符号 (⌘K)"
+            aria-label="全文离线搜索"
+            autocomplete="off"
+          />
+          <div class="search-dropdown" id="bt-search-dropdown" hidden></div>
+        </div>
+        <a href="{{ site.metadata.portal }}" target="_top">对比总站</a>
+        <a href="{{ site.metadata.repo }}" target="_blank" rel="noopener">GitHub</a>
+        <button class="theme-btn" id="bt-theme-toggle" type="button">切换深浅色</button>
+      </div>
+    </header>
+
+    <div class="shell">
+      <aside class="sidebar" aria-label="基准测试章节导航">
+        <div class="nav-group-label">基准章节 (src/_data/nav.yml)</div>
+        <ul class="nav-list">
+          {% for item in site.data.nav %}
+            {% item_href = relative_url(item.url) %}
+            <li>
+              <a class="nav-link{% if resource.relative_url == item_href %} active{% end %}" href="{{ item_href }}">
+                {{ item.title }}
+              </a>
+              {% if item.children %}
+                <div class="nav-subgroup">
+                  {% if item.group_title %}
+                    <div class="nav-subgroup-label">{{ item.group_title }}</div>
+                  {% end %}
+                  <ul class="nav-sublist">
+                    {% for child in item.children %}
+                      {% child_href = relative_url(child.url) %}
+                      <li>
+                        <a class="nav-link{% if resource.relative_url == child_href %} active{% end %}" href="{{ child_href }}">
+                          {{ child.title }}
+                        </a>
+                      </li>
+                    {% end %}
+                  </ul>
+                </div>
+              {% end %}
+            </li>
+          {% end %}
+        </ul>
+      </aside>
+
+      <main class="main-content" id="bt-prose">
+        <div class="meta-banner">
+          <span>Layout: <strong>src/_layouts/{{ data.layout || "default" }}.serb</strong></span>
+          <span>·</span>
+          <span>Template: <strong>{{ data.template_engine || site.config.template_engine }}</strong></span>
+          <span>·</span>
+          <span>Parser: <strong>Kramdown 2.6.1 + Rouge 4.7.0</strong></span>
+        </div>
+        {%= yield %}
+      </main>
+
+      <aside class="toc-aside" id="bt-toc-aside">
+        <div class="toc-title">本页目录</div>
+        <ul class="toc-list" id="bt-toc-list"></ul>
+      </aside>
+    </div>
+
+    <script src="{{ '/assets/vendor/katex.min.js' | relative_url }}"></script>
+    <script src="{{ '/assets/vendor/auto-render.min.js' | relative_url }}"></script>
+    <script src="{{ '/assets/vendor/mermaid.min.js' | relative_url }}"></script>
+    <script src="{{ '/assets/js/site.js' | relative_url }}"></script>
+  </body>
+</html>
